@@ -6,12 +6,13 @@ Repo holding the code for my professional portfolio site, [colinmatti.com](https
 
 Everything in `public_html/` is the live site. Pushing to `main` runs
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which checks the PHP
-syntax and then uploads any changed files to SiteGround over SSH with `rsync`.
+syntax, uploads any changed files to SiteGround over SSH with `rsync`, and then
+flushes SiteGround's page cache (`site-tools-client domain update ... flush_cache=1`).
 You can also start a deploy by hand from the **Actions** tab ("Run workflow").
 
 - Files deleted from the repo are **not** deleted from the server; remove those by hand.
-- SiteGround caches pages. If the homepage still looks old after a deploy, flush it in
-  **Site Tools → Speed → Caching → Flush Cache**.
+- To flush the cache by hand: **Site Tools → Speed → Caching → Flush Cache**, or over SSH:
+  `site-tools-client -j domain update id=colinmatti.com flush_cache=1`.
 
 ### Secrets (Settings → Secrets and variables → Actions)
 

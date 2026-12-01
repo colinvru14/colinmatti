@@ -49,8 +49,20 @@ jobs:
             -e "ssh -p 18765 -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
             public_html/ "$SSH_USER@gvam1024.siteground.biz:www/colinmatti.com/public_html/"
 
+      - name: Flush SiteGround cache
+        env:
+          SSH_USER: ${{ secrets.SG_SSH_USER }}
+        run: |
+          # Without this, colinmatti.com can keep serving the old cached homepage.
+          ssh -p 18765 -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
+            "$SSH_USER@gvam1024.siteground.biz" \
+            'site-tools-client -j domain update id=colinmatti.com flush_cache=1' | tee flush.json
+          grep -q '"msg" : "OK"' flush.json
+
       - name: Smoke test
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.colinmatti.com/?deploy=${GITHUB_SHA}")
-          echo "Homepage returned $code"
-          test "$code" = 200
+          for url in https://www.colinmatti.com/ https://colinmatti.com/; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "$url")
+            echo "$url returned $code"
+            test "$code" = 200
+          done
