@@ -1,0 +1,56 @@
+name: Deploy to SiteGround
+
+# Every push to main uploads public_html/ to colinmatti.com.
+# It can also be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public_html/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+# Never run two deploys at the same time.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://www.colinmatti.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          for f in $(find public_html -name '*.php'); do php -l "$f"; done
+
+      - name: Set up SSH key
+        env:
+          SSH_KEY: ${{ secrets.SG_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # SiteGround's host keys are pinned in the repo, so a spoofed server is rejected.
+          cp .github/siteground_known_hosts ~/.ssh/known_hosts
+
+      - name: Upload with rsync
+        env:
+          SSH_USER: ${{ secrets.SG_SSH_USER }}
+        run: |
+          # --checksum: only send files whose contents changed.
+          # No --delete: files removed from the repo are left on the server
+          # (keeps .well-known/, logs/ and anything uploaded by hand safe).
+          rsync -rlvz --checksum --chmod=D755,F644 \
+            -e "ssh -p 18765 -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            public_html/ "$SSH_USER@gvam1024.siteground.biz:www/colinmatti.com/public_html/"
+
+      - name: Smoke test
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.colinmatti.com/?deploy=${GITHUB_SHA}")
+          echo "Homepage returned $code"
+          test "$code" = 200

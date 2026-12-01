@@ -1,0 +1,59 @@
+#EXTM3U
+# Papaya TV — demo source. Public-domain and Creative Commons content only.
+# See demo/README.md for provenance, licensing and attribution.
+
+# ── Live channels — HLS, no file extension, so the parser classifies these as channels ──
+#EXTINF:-1 tvg-id="papaya.live.1" group-title="News & Science",NASA TV Public
+https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8
+#EXTINF:-1 tvg-id="papaya.live.2" group-title="News & Science",NASA TV Media
+https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8
+#EXTINF:-1 tvg-id="papaya.live.3" group-title="News & Science",HLS Reference Stream
+https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8
+
+# ── Movies — group-title contains "films"/"movies", so these classify as VOD ──
+#EXTINF:-1 tvg-id="papaya.movie.pd.1" group-title="Classic Films",Nosferatu (1922)
+https://archive.org/download/nosferatu-2000sdvd/Nosferatu%20original.mp4
+#EXTINF:-1 tvg-id="papaya.movie.pd.2" group-title="Classic Films",Plan 9 from Outer Space (1959)
+https://archive.org/download/turner_video_47558/47558.mp4
+#EXTINF:-1 tvg-id="papaya.movie.pd.3" group-title="Classic Films",Night of the Living Dead (1968)
+https://archive.org/download/NightOfTheLivingDeadPKG2/Night%20of%20the%20Living%20Dead%20PKG-2.mp4
+#EXTINF:-1 tvg-id="papaya.movie.pd.4" group-title="Classic Films",Vicki (1953)
+https://archive.org/download/vicki-1953/Vicki%20%281953%29.mp4
+#EXTINF:-1 tvg-id="papaya.movie.pd.5" group-title="Classic Films",Big Boy Rides Again (1935)
+https://archive.org/download/BigBoyRidesAgain/BigBoyRidesAgain.mp4
+#EXTINF:-1 tvg-id="papaya.movie.pd.6" group-title="Classic Films",Youth on Parole (1937)
+https://archive.org/download/youth-on-parole-1937/Youth%20on%20Parole%20%281937%29.mp4
+
+#EXTINF:-1 tvg-id="papaya.movie.open.1" group-title="Open Movies",Sintel (2010)
+https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv
+#EXTINF:-1 tvg-id="papaya.movie.open.2" group-title="Open Movies",Elephants Dream (2006)
+https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov
+#EXTINF:-1 tvg-id="papaya.movie.open.3" group-title="Open Movies",Sintel Trailer (2010)
+https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4
+
+#EXTINF:-1 tvg-id="papaya.movie.doc.1" group-title="Documentary Films",Operation Crossroads (1946)
+https://archive.org/download/Operatio1946/Operatio1946.mp4
+#EXTINF:-1 tvg-id="papaya.movie.doc.2" group-title="Documentary Films",Hanford Science Forum (1957)
+https://archive.org/download/HanfordS1957/HanfordS1957.mp4
+#EXTINF:-1 tvg-id="papaya.movie.doc.3" group-title="Documentary Films",Our Home Town - Doylestown PA (1954)
+https://archive.org/download/OurHomeT1954/OurHomeT1954.mp4
+#EXTINF:-1 tvg-id="papaya.movie.doc.4" group-title="Documentary Films",Care of the Skin (1949)
+https://archive.org/download/Careofth1949/Careofth1949.mp4
+
+# ── Series — SxxExx in the name is the parser's strongest series signal ──
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e01" group-title="Classic TV Series",Flash Gordon S01E01 - The Planet of Death
+https://archive.org/download/FlashGordon-ThePlanetOfDeath-1954/FlashGordon101-ThePlanetOfDeath.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e05" group-title="Classic TV Series",Flash Gordon S01E05 - Akim the Terrible
+https://archive.org/download/FlashGordon-AkimTheTerrible-1954-Ep1x05/FlashGordon105-AkimTheTerrible.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e06" group-title="Classic TV Series",Flash Gordon S01E06 - The Claim Jumpers
+https://archive.org/download/FlashGordon-TheClaimJumpers-Ep1x06/FlashGordon106-TheClaimJumpers.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e08" group-title="Classic TV Series",Flash Gordon S01E08 - The Breath of Death
+https://archive.org/download/FlashGordon-TheBreathOfDeath-1954-Ep1x08/FlashGordon108-TheBreathOfDeath.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e19" group-title="Classic TV Series",Flash Gordon S01E19 - The Race Against Time
+https://archive.org/download/FlashGordon-TheRaceAgainstTime-1955-Ep.1x19/FlashGordon119-TheRaceAgainstTime.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e21" group-title="Classic TV Series",Flash Gordon S01E21 - The Brain Machine
+https://archive.org/download/FlashGordon-TheBrainMachine-1955/FlashGordon121-TheBrainMachine.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e25" group-title="Classic TV Series",Flash Gordon S01E25 - The Forbidden Experiment
+https://archive.org/download/FlashGordon-TheForbiddenExperiment-1955-Ep1x25/FlashGordon125-TheForbiddenExperiment.mp4
+#EXTINF:-1 tvg-id="papaya.series.fg.s01e36" group-title="Classic TV Series",Flash Gordon S01E36 - Deadline at Noon
+https://archive.org/download/FlashGordon-DeadlineAtNoon-1955/FlashGordon136-DeadlineAtNoon.mp4
