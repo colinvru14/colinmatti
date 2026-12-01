@@ -1366,6 +1366,12 @@ a {
   transition: color 0.2s;
 }
 
+.footer-row > span a {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-row > span a:hover,
 .footer-links a:hover {
   color: var(--accent-hi);
 }

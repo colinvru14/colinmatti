@@ -23,7 +23,7 @@ if (isset($_POST['ajax'])) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/colin-cutout.webp">
-  <link rel="stylesheet" href="styles/index.css?v=2">
+  <link rel="stylesheet" href="styles/index.css?v=3">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 
@@ -86,7 +86,7 @@ if (isset($_POST['ajax'])) {
         <div class="hero-cta">
           <p class="hero-role">Full Stack Developer <span class="at">@shopify</span></p>
           <div class="hero-buttons">
-            <a href="#work-experience" class="btn btn-ghost">View my work</a>
+            <a href="resume.pdf" class="btn btn-ghost" download="ColinMattiVrugteman_Resume.pdf">Download resume <span class="arrow">↓</span></a>
             <a href="#connect" class="btn btn-primary">Get in touch <span class="arrow">→</span></a>
           </div>
         </div>
@@ -346,6 +346,8 @@ if (isset($_POST['ajax'])) {
           <h2 class="section-title display">Let's build <span class="accent">something</span></h2>
           <p class="contact-lede">Have a project, a role or just want to talk shop? Send me a message and I'll get back to you.</p>
           <div class="contact-direct">
+            <a href="mailto:colin@colinmatti.com"><span>Email</span><span>colin@colinmatti.com →</span></a>
+            <a href="resume.pdf" download="ColinMattiVrugteman_Resume.pdf"><span>Resume</span><span>PDF, 1 page ↓</span></a>
             <a href="https://www.linkedin.com/in/colin-vrugteman" target="_blank" rel="noopener"><span>LinkedIn</span><span>colin-vrugteman ↗</span></a>
             <a href="https://github.com/colinvru14" target="_blank" rel="noopener"><span>GitHub</span><span>colinvru14 ↗</span></a>
             <a href="https://www.instagram.com/colinvru" target="_blank" rel="noopener"><span>Instagram</span><span>@colinvru ↗</span></a>
@@ -387,12 +389,13 @@ if (isset($_POST['ajax'])) {
     <div class="wrap">
       <div class="footer-big display" aria-hidden="true">Colin Matti</div>
       <div class="footer-row">
-        <span>&copy; <?php echo date('Y'); ?> Colin Matti</span>
+        <span>&copy; <?php echo date('Y'); ?> Colin Matti · <a href="mailto:colin@colinmatti.com">colin@colinmatti.com</a></span>
         <div class="footer-links">
           <a href="#about">About</a>
           <a href="#work-experience">Experience</a>
           <a href="#projects">Projects</a>
           <a href="#connect">Contact</a>
+          <a href="resume.pdf" download="ColinMattiVrugteman_Resume.pdf">Resume</a>
           <a href="work-with-me.html">Work with me</a>
         </div>
       </div>
