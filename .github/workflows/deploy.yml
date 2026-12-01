@@ -22,7 +22,7 @@ jobs:
       name: production
       url: https://www.colinmatti.com
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Check PHP syntax
         run: |
