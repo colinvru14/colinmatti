@@ -23,7 +23,7 @@ if (isset($_POST['ajax'])) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/colin-cutout.webp">
-  <link rel="stylesheet" href="styles/index.css?v=3">
+  <link rel="stylesheet" href="styles/index.css?v=4">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 
@@ -318,6 +318,19 @@ if (isset($_POST['ajax'])) {
               <ul class="tags"><li>c</li><li>cryptography</li><li>networking</li></ul>
               <div class="project-links">
                 <a href="https://github.com/colinvru14/PQCSecureMessaging" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-bar"><span class="path">~/projects/<b>following-feed</b></span><span>● open source</span></div>
+            <div class="project-visual"><div class="chip"><img class="app-icon" src="images/followingfeed.png" alt="Following app icon" loading="lazy"></div></div>
+            <div class="project-body">
+              <h3 class="project-title">Following</h3>
+              <p class="project-desc">An iOS app that shows Instagram the way it used to be: a chronological feed of just the people you follow. No Reels, Explore, suggested posts or ads, with native transitions and haptics on top of the web.</p>
+              <ul class="tags"><li>ios</li><li>swift</li><li>javascript</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/colinvru14/FollowingFeed" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
               </div>
             </div>
           </article>
