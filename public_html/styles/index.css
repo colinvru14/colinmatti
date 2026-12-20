@@ -1066,6 +1066,22 @@ a {
 .project:nth-child(2) { grid-column: span 5; }
 .project:nth-child(3) { grid-column: span 5; }
 .project:nth-child(4) { grid-column: span 7; }
+.project:nth-child(5) { grid-column: span 12; }
+
+@media (min-width: 1081px) {
+  /* Last card spans the row: logo on the left, text on the right. */
+  .project:nth-child(5) {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+  }
+  .project:nth-child(5) .project-bar { grid-column: 1 / -1; }
+  .project:nth-child(5) .project-visual {
+    aspect-ratio: auto;
+    border-right: 1px solid var(--line-dark);
+  }
+  .project:nth-child(5) .project-body { align-self: center; }
+}
 
 .project-bar {
   display: flex;
@@ -1116,6 +1132,12 @@ a {
   max-height: 100%;
   width: auto;
   object-fit: contain;
+}
+
+.project-visual .chip img.app-icon {
+  height: 108px;
+  max-height: none;
+  border-radius: 22%;
 }
 
 .project:hover .chip {
@@ -1457,6 +1479,10 @@ a {
 
   .project:nth-child(n) {
     grid-column: span 6;
+  }
+
+  .project:nth-child(5) {
+    grid-column: 1 / -1;
   }
 
   .stats {
