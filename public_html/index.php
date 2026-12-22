@@ -23,7 +23,7 @@ if (isset($_POST['ajax'])) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="images/colin-cutout.webp">
-  <link rel="stylesheet" href="styles/index.css?v=4">
+  <link rel="stylesheet" href="styles/index.css?v=5">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 
@@ -331,6 +331,19 @@ if (isset($_POST['ajax'])) {
               <ul class="tags"><li>ios</li><li>swift</li><li>javascript</li></ul>
               <div class="project-links">
                 <a href="https://github.com/colinvru14/FollowingFeed" class="btn btn-ghost" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project reveal">
+            <div class="project-bar"><span class="path">~/projects/<b>papaya-tv</b></span><span>○ coming soon</span></div>
+            <div class="project-visual"><div class="chip dark tv"><img src="images/papaya-tv.png" alt="Papaya TV app icon: a blue play button on a dark navy background" loading="lazy"></div></div>
+            <div class="project-body">
+              <h3 class="project-title">Papaya TV</h3>
+              <p class="project-desc">An Apple TV app that turns the M3U playlist or server login from your own provider into a home screen worth browsing, with artwork, profiles, parental controls and iCloud sync. Plays almost anything, using three playback engines, including one I built for MKV.</p>
+              <ul class="tags"><li>tvos</li><li>swift</li><li>swiftui</li></ul>
+              <div class="project-links">
+                <a href="/papaya-tv/" class="btn btn-primary">View project <span class="arrow">→</span></a>
               </div>
             </div>
           </article>
