@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Papaya TV — a player for your own playlists, on Apple TV</title>
+<meta name="description" content="Papaya TV turns your own M3U playlist or server login into a home screen worth browsing on Apple TV: artwork, a live guide, profiles for everyone at home, and iCloud sync. No account, no ads, no tracking.">
+<meta property="og:title" content="Papaya TV for Apple TV">
+<meta property="og:description" content="A player for your own playlists: artwork, a live guide, profiles for everyone at home, and iCloud sync.">
+<meta property="og:image" content="https://colinmatti.com/papaya-tv/images/movies.jpg">
+<meta name="theme-color" content="#050608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050608;
+    --bg-2: #0c0e13;
+    --bg-3: #14171e;
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.14);
+    --text: #f3f5f9;
+    --muted: #9aa1b0;
+    --accent: #388df5;          /* the app's own accent (Color.papayaAccent) */
+    --accent-hi: #7ab3ff;
+    --maxw: 1180px;
+    --gutter: clamp(18px, 4.5vw, 48px);
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-hi); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* ---------- top bar ---------- */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(5,6,8,.78);
+         backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
+         border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .mark { width: 30px; height: 34px; border-radius: 8px; background: var(--accent); position: relative; flex: none; }
+  .mark::after { content: ""; position: absolute; left: 11px; top: 10px; border-style: solid;
+                 border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
+  .wordmark { font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+  .wordmark b { color: var(--accent); font-weight: 800; }
+  .bar nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
+  .bar nav a { color: var(--muted); text-decoration: none; }
+  .bar nav a:hover { color: var(--text); }
+  @media (max-width: 440px) { .bar nav a[href="#features"], .bar nav a[href="#player"] { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(56px, 10vw, 112px) 0 clamp(40px, 6vw, 72px); text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%;
+                  background: radial-gradient(60% 60% at 50% 30%, rgba(56,141,245,.22), transparent 70%); pointer-events: none; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+             letter-spacing: .08em; text-transform: uppercase; color: var(--accent-hi);
+             border: 1px solid rgba(56,141,245,.35); background: rgba(56,141,245,.08); padding: 6px 14px; border-radius: 999px; }
+  h1 { font-size: clamp(40px, 7.2vw, 84px); line-height: 1.02; letter-spacing: -.035em; font-weight: 800;
+       margin: 22px auto 0; max-width: 14ch; text-wrap: balance; position: relative; }
+  h1 span { background: linear-gradient(90deg, #fff 0%, var(--accent-hi) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(18px, 2.1vw, 21px); color: var(--muted); max-width: 40ch; margin: 22px auto 0; text-wrap: pretty; position: relative; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; position: relative; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px;
+         font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn-primary { background: #fff; color: #050608; }
+  .btn-ghost { color: var(--text); border: 1px solid var(--line-2); }
+  .btn-ghost:hover { border-color: rgba(255,255,255,.3); }
+  .soon { font-size: 14px; color: var(--muted); margin-top: 16px; position: relative; }
+
+  /* ---------- TV frame ---------- */
+  .tv { margin: clamp(48px, 7vw, 80px) auto 0; max-width: 1080px; position: relative; }
+  .tv-screen { border-radius: clamp(10px, 1.6vw, 18px); overflow: hidden; border: 1px solid var(--line-2);
+               box-shadow: 0 40px 120px -30px rgba(56,141,245,.45), 0 20px 60px -20px rgba(0,0,0,.9); background: #000; }
+  .tv-screen img { display: block; width: 100%; height: auto; }
+  .tv-stand { width: 22%; height: 10px; margin: 0 auto; background: linear-gradient(#1c2029, #0d0f14);
+              border-radius: 0 0 10px 10px; }
+  .caption { font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(64px, 9vw, 110px) 0; border-top: 1px solid var(--line); }
+  .kicker { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-hi); }
+  h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -.025em; font-weight: 800; margin: 12px 0 0; max-width: 20ch; text-wrap: balance; }
+  .sec-lede { color: var(--muted); max-width: 56ch; margin: 16px 0 0; font-size: 18px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 44px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 28px; }
+  .card h3 { font-size: 19px; margin: 16px 0 8px; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+          background: rgba(56,141,245,.12); color: var(--accent-hi); }
+  .icon svg { width: 22px; height: 22px; }
+
+  .split > div { max-width: 760px; }
+
+  /* ---------- player ---------- */
+  .engines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; counter-reset: eng; }
+  @media (max-width: 900px) { .engines { grid-template-columns: 1fr; } }
+  .engine { position: relative; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 28px; }
+  .engine.own { border-color: rgba(56,141,245,.55); background: linear-gradient(180deg, rgba(56,141,245,.12), var(--bg-2) 70%); }
+  .engine .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+                 color: var(--muted); margin-bottom: 12px; }
+  .engine.own .tag { color: var(--accent-hi); }
+  .engine h3 { margin: 0 0 8px; font-size: 21px; }
+  .engine p { margin: 0; color: var(--muted); }
+  .engine .plays { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .engine .plays span { font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+                        background: rgba(255,255,255,.06); border: 1px solid var(--line-2); }
+  .handoff { margin: 18px 0 0; color: var(--muted); font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .handoff svg { flex: none; color: var(--accent-hi); }
+  .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px 40px; margin-top: 56px; }
+  .cap { border-top: 1px solid var(--line-2); padding-top: 20px; }
+  .cap h3 { margin: 0 0 8px; font-size: 18px; }
+  .cap p { margin: 0; color: var(--muted); }
+  .player-shot { margin: 56px auto 0; max-width: 880px; }
+  .player-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line-2);
+                     box-shadow: 0 30px 80px -30px rgba(0,0,0,.95); }
+
+  /* ---------- gallery ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 28px); margin-top: 44px; }
+  @media (max-width: 980px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line-2);
+              box-shadow: 0 24px 60px -28px rgba(0,0,0,.9); background: #000; }
+  .shot figcaption { margin-top: 14px; }
+  .shot figcaption b { display: block; font-size: 17px; }
+  .shot figcaption span { color: var(--muted); font-size: 15px; }
+  .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+  .checks li { display: flex; gap: 12px; color: var(--text); }
+  .checks li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%;
+                       background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+
+  .note { margin-top: 44px; padding: 24px 26px; border-radius: var(--radius); border: 1px solid var(--line-2);
+          background: linear-gradient(180deg, var(--bg-3), var(--bg-2)); color: var(--muted); }
+  .note strong { color: var(--text); }
+
+  /* ---------- support ---------- */
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-weight: 600; font-size: 18px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 18px; font-size: 26px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; color: var(--muted); max-width: 68ch; }
+  .path { color: var(--text); font-weight: 500; white-space: nowrap; }
+  .contact { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between;
+             padding: 28px; border-radius: var(--radius); background: var(--bg-2); border: 1px solid var(--line); }
+  .contact h3 { margin: 0 0 4px; font-size: 20px; }
+  .contact p { margin: 0; color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: grid; gap: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .links a { color: var(--text); text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .tmdb { display: flex; align-items: center; gap: 12px; }
+  footer p { margin: 0; max-width: 80ch; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Papaya TV">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="wordmark">PAPAYA <b>TV</b></span>
+    </a>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#player">Player</a>
+      <a href="#support">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">For Apple TV</span>
+      <h1>Your playlist, <span>worth browsing.</span></h1>
+      <p class="lede">Papaya TV turns the M3U playlist or server login from your own provider into a home screen you'll actually enjoy using from the couch.</p>
+      <div class="cta">
+        <!-- When the app is live, replace this button with Apple's "Download on the Apple TV App Store" badge and the App Store link. -->
+        <a class="btn btn-primary" href="#features">See what it does</a>
+        <a class="btn btn-ghost" href="#support">Get help</a>
+      </div>
+      <p class="soon">Coming soon to the App Store.</p>
+
+      <figure class="tv">
+        <div class="tv-screen">
+          <picture>
+            <source srcset="images/movies.webp" type="image/webp">
+            <img src="images/movies.jpg" width="1920" height="1080"
+                 alt="The Papaya TV Movies screen on Apple TV: a large feature for the film Elephants Dream with its rating, runtime, description and Watch Now button, a row of classic films below, and a sidebar with Movies, Shows, Live TV, Search, Favourites and Settings.">
+          </picture>
+        </div>
+        <div class="tv-stand" aria-hidden="true"></div>
+        <figcaption class="caption">Shown with our demo playlist of public-domain and Creative Commons titles.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="kicker">Features</div>
+      <h2>Everything a good streaming app does, for the source you already have.</h2>
+      <p class="sec-lede">Papaya TV comes with no channels, movies or shows. Add your playlist and it organises whatever your source offers.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg></div>
+          <h3>Browse it properly</h3>
+          <p>Posters, backdrops, descriptions, cast and ratings from The Movie Database, with series sorted into seasons and episodes.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h4M6 13h8M14 9h4"/></svg></div>
+          <h3>Live TV with a guide</h3>
+          <p>Channels by category, with what's on now and next when your source provides a program guide.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2 .3 3.6 1.9 4.2 4.8"/></svg></div>
+          <h3>Profiles for everyone</h3>
+          <p>Up to five people per playlist, each with their own favourites and Continue Watching.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Children's profiles</h3>
+          <p>Only movies and shows rated PG or TV-PG and below, no live TV, and a parental PIN to leave.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 20 12 7 20 7 4"/></svg></div>
+          <h3>Plays what you throw at it</h3>
+          <p>Three playback engines, picked for each stream, including MKV and WebM files Apple TV can't usually open. <a href="#player">See how it works</a>.</p>
+        </div>
+        <div class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 01-.6-8.96A6 6 0 0118 9a4 4 0 01-.5 8"/><path d="M12 12v7M9.5 16.5L12 19l2.5-2.5"/></svg></div>
+          <h3>In sync with iCloud</h3>
+          <p>Playlists, profiles, favourites and progress match on every Apple TV signed in to the same iCloud account.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Papaya TV is a player, not a service.</strong> It includes no content and no
+        subscription. You need your own M3U playlist or server login from a provider you're
+        entitled to use. Papaya TV can't download, record or share any stream.
+      </div>
+    </div>
+  </section>
+
+  <section id="player">
+    <div class="wrap">
+      <div class="kicker">The player</div>
+      <h2>Three engines. The right one for every stream.</h2>
+      <p class="sec-lede">Most Apple TV apps hand everything to Apple's player and give up on whatever it can't open. Papaya TV picks one of three engines for each stream, including one we built for MKV.</p>
+
+      <div class="engines">
+        <div class="engine">
+          <div class="tag">Apple's player</div>
+          <h3>Native and efficient</h3>
+          <p>For HLS live channels and standard streams, where tvOS's own player is at its best.</p>
+          <div class="plays"><span>HLS</span><span>MP4</span><span>MOV</span></div>
+        </div>
+        <div class="engine own">
+          <div class="tag">Built for Papaya TV</div>
+          <h3>The MKV engine</h3>
+          <p>Opens MKV and WebM files itself and decodes the video on Apple TV's video hardware, with every audio and subtitle track in the file.</p>
+          <div class="plays"><span>MKV</span><span>WebM</span><span>H.264</span><span>HEVC</span></div>
+        </div>
+        <div class="engine">
+          <div class="tag">Compatibility</div>
+          <h3>For everything else</h3>
+          <p>Older and broadcast formats, and live channels that aren't HLS, with deep buffers for unreliable providers.</p>
+          <div class="plays"><span>TS</span><span>AVI</span><span>WMV</span><span>FLV</span><span>MPEG</span></div>
+        </div>
+      </div>
+      <p class="handoff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>If one engine can't play a file, it hands it to the next one instead of showing you an error.</p>
+
+      <div class="caps">
+        <div class="cap">
+          <h3>Two channels side by side</h3>
+          <p>Put a second live channel next to the one you're watching. The sound stays with the first.</p>
+        </div>
+        <div class="cap">
+          <h3>Never leave the player</h3>
+          <p>Swipe right for other channels, or down for the rest of a show's episodes, while it keeps playing.</p>
+        </div>
+        <div class="cap">
+          <h3>Skip Intro and Up Next</h3>
+          <p>From per-episode intro and credits timings where they're known, or from the file's own chapters.</p>
+        </div>
+        <div class="cap">
+          <h3>Smooth on older Apple TVs</h3>
+          <p>Where HEVC has to be decoded in software, the MKV engine reads ahead, spots heavy scenes before they arrive and sheds only frames nothing else depends on, so the picture stays in sync with the sound.</p>
+        </div>
+        <div class="cap">
+          <h3>Sound for a home cinema</h3>
+          <p>Dolby Digital and DTS passed straight to your receiver, Night Mode, volume levelling, and an audio delay to fix lip sync.</p>
+        </div>
+        <div class="cap">
+          <h3>Tuned for your provider</h3>
+          <p>Buffer sizes, automatic reconnect, deinterlacing for broadcast TV, cropping of black bars and dozens more settings, all with one reset.</p>
+        </div>
+      </div>
+      <p class="caption">Sound, picture and buffer settings apply to the Compatibility engine.</p>
+
+      <figure class="player-shot">
+        <picture>
+          <source srcset="images/player.webp" type="image/webp">
+          <img src="images/player.jpg" width="1920" height="1080" loading="lazy"
+               alt="The player during the Sintel trailer, with a progress bar at 0:04 of 0:52, skip back, pause and skip forward buttons, and audio, subtitle and close buttons.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="wrap">
+      <div class="kicker">A look around</div>
+      <h2>Made for the couch and the Siri Remote.</h2>
+      <div class="gallery">
+        <figure class="shot">
+          <picture>
+            <source srcset="images/shows.webp" type="image/webp">
+            <img src="images/shows.jpg" width="1920" height="1080" loading="lazy" alt="The Shows screen featuring Flash Gordon (1954), with its rating, one season, a description, cast, and Watch Now and More Info buttons.">
+          </picture>
+          <figcaption><b>Shows, sorted into seasons</b><span>Series grouped automatically, with artwork, cast and Continue Watching.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <picture>
+            <source srcset="images/movie-page.webp" type="image/webp">
+            <img src="images/movie-page.jpg" width="1920" height="1080" loading="lazy" alt="The page for Nosferatu (1922): the title over its artwork, Play and Add to Favourites buttons, the description, rating, runtime, starring and director, and a row of cast photos.">
+          </picture>
+          <figcaption><b>Every title gets a proper page</b><span>Description, rating, runtime, cast and director, ready to play or save.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <picture>
+            <source srcset="images/whos-watching.webp" type="image/webp">
+            <img src="images/whos-watching.jpg" width="1920" height="1080" loading="lazy" alt="The Who's watching screen with three profiles, Sam, Alex and Mia, where Mia carries a children's profile badge, plus Add Profile and Switch Playlist.">
+          </picture>
+          <figcaption><b>Who's watching?</b><span>Up to five people per playlist. The badge marks a children's profile.</span></figcaption>
+        </figure>
+      </div>
+      <p class="caption">All screens show our demo playlist of public-domain and Creative Commons titles. <em>Elephants Dream</em> and <em>Sintel</em> © Blender Foundation, CC-BY.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap split">
+      <div>
+        <div class="kicker">Private by design</div>
+        <h2>No account. No ads. No tracking.</h2>
+        <p class="sec-lede">The developer runs no server and never sees what you watch. What you save stays on your Apple TV, and in your own iCloud if you use it.</p>
+        <ul class="checks">
+          <li>Logins, keys and your PIN are end-to-end encrypted in iCloud.</li>
+          <li>No analytics or tracking SDKs of any kind.</li>
+          <li>Search runs on your Apple TV, not on a server.</li>
+        </ul>
+        <p class="sec-lede"><a href="privacy.html">Read the full privacy policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <div class="kicker">Support</div>
+      <h2>Help and answers</h2>
+
+      <div class="faq">
+        <details>
+          <summary>How do I add my playlist?</summary>
+          <p>On the first screen, choose <span class="path">Add Playlist</span>. Pick <span class="path">M3U</span> and enter your playlist's address, or pick <span class="path">Server Login</span> and enter the server address, username and password your provider gave you. If the address starts with http rather than https, the app warns you that the connection isn't encrypted.</p>
+        </details>
+        <details>
+          <summary>Does Papaya TV come with any channels or movies?</summary>
+          <p>No. Papaya TV only plays what your own source provides. If you don't have a playlist or server login from a provider, there's nothing for the app to show.</p>
+        </details>
+        <details>
+          <summary>A stream won't play, or plays badly. What can I try?</summary>
+          <p>First check that it plays elsewhere: most problems are on the provider's side. Papaya TV picks a playback engine for each stream automatically; in <span class="path">Settings → Playback</span> you can choose a different one. <span class="path">Compatibility</span> handles the widest range of formats.</p>
+        </details>
+        <details>
+          <summary>How do children's profiles work?</summary>
+          <p>When you add a person, turn on <span class="path">Children's profile</span> and choose a four-digit PIN. That profile shows only movies and shows rated PG or TV-PG and below, and hides live TV, since channels have no rating to check. Titles with no known rating are hidden too. Leaving the profile, or changing what's hidden, asks for the PIN.</p>
+        </details>
+        <details>
+          <summary>Why does my playlist say "Sign in again"?</summary>
+          <p>Your Apple TV lost the saved login for that playlist, which can happen after a sudden power cut. Select it and enter the details again. Its profiles, favourites and watch history are kept.</p>
+        </details>
+        <details>
+          <summary>How does iCloud sync work?</summary>
+          <p>If your Apple TV is signed in to iCloud, your playlists, profiles, favourites, progress and settings are saved in your own private iCloud and appear on your other Apple TVs signed in to the same Apple Account. In <span class="path">Settings → iCloud</span> you can turn sync off for one Apple TV, sync now, or delete Papaya TV's data from iCloud.</p>
+        </details>
+        <details>
+          <summary>How do I get subtitles?</summary>
+          <p>Subtitles included in a stream appear in the player's subtitle menu. To search for more, add your own free key from <a href="https://subdl.com">subdl.com</a> in <span class="path">Settings → Subtitles</span>.</p>
+        </details>
+      </div>
+
+      <div class="contact">
+        <div>
+          <h3>Still stuck?</h3>
+          <p>Email us and we'll get back to you.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:support@colinmatti.com?subject=Papaya%20TV%20support">support@colinmatti.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="/public_assets/papaya-tv-sources/">Open-source licences and source code</a>
+      <a href="mailto:support@colinmatti.com">Contact</a>
+      <a href="/">colinmatti.com</a>
+    </div>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>© 2026 Colin Matti Vrugteman. Apple TV and iCloud are trademarks of Apple Inc. Papaya TV is not affiliated with any content provider.</p>
+  </div>
+</footer>
+
+</body>
+</html>
