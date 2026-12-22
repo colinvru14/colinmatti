@@ -3,8 +3,6 @@
 # See demo/README.md for provenance, licensing and attribution.
 
 # ── Live channels — HLS, no file extension, so the parser classifies these as channels ──
-#EXTINF:-1 tvg-id="papaya.live.1" group-title="News & Science",NASA TV Public
-https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8
 #EXTINF:-1 tvg-id="papaya.live.2" group-title="News & Science",NASA TV Media
 https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8
 #EXTINF:-1 tvg-id="papaya.live.3" group-title="News & Science",HLS Reference Stream
@@ -24,12 +22,10 @@ https://archive.org/download/BigBoyRidesAgain/BigBoyRidesAgain.mp4
 #EXTINF:-1 tvg-id="papaya.movie.pd.6" group-title="Classic Films",Youth on Parole (1937)
 https://archive.org/download/youth-on-parole-1937/Youth%20on%20Parole%20%281937%29.mp4
 
-#EXTINF:-1 tvg-id="papaya.movie.open.1" group-title="Open Movies",Sintel (2010)
-https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv
 #EXTINF:-1 tvg-id="papaya.movie.open.2" group-title="Open Movies",Elephants Dream (2006)
 https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov
 #EXTINF:-1 tvg-id="papaya.movie.open.3" group-title="Open Movies",Sintel Trailer (2010)
-https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4
+https://download.blender.org/durian/trailer/Sintel_Trailer1.1080p.DivX_Plus_HD.mkv
 
 #EXTINF:-1 tvg-id="papaya.movie.doc.1" group-title="Documentary Films",Operation Crossroads (1946)
 https://archive.org/download/Operatio1946/Operatio1946.mp4
