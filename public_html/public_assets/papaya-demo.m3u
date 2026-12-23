@@ -1,5 +1,5 @@
 #EXTM3U
-# Papaya TV — demo source. Public-domain and Creative Commons content only.
+# Papaya TV — demo source, for trying the app without a provider.
 # See demo/README.md for provenance, licensing and attribution.
 
 # ── Live channels — HLS, no file extension, so the parser classifies these as channels ──
@@ -9,18 +9,16 @@ https://ntv2.akamaized.net/hls/live/2013923/NASA-NTV2-HLS/master.m3u8
 https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8
 
 # ── Movies — group-title contains "films"/"movies", so these classify as VOD ──
-#EXTINF:-1 tvg-id="papaya.movie.pd.1" group-title="Classic Films",Nosferatu (1922)
-https://archive.org/download/nosferatu-2000sdvd/Nosferatu%20original.mp4
-#EXTINF:-1 tvg-id="papaya.movie.pd.2" group-title="Classic Films",Plan 9 from Outer Space (1959)
-https://archive.org/download/turner_video_47558/47558.mp4
-#EXTINF:-1 tvg-id="papaya.movie.pd.3" group-title="Classic Films",Night of the Living Dead (1968)
-https://archive.org/download/NightOfTheLivingDeadPKG2/Night%20of%20the%20Living%20Dead%20PKG-2.mp4
-#EXTINF:-1 tvg-id="papaya.movie.pd.4" group-title="Classic Films",Vicki (1953)
-https://archive.org/download/vicki-1953/Vicki%20%281953%29.mp4
-#EXTINF:-1 tvg-id="papaya.movie.pd.5" group-title="Classic Films",Big Boy Rides Again (1935)
-https://archive.org/download/BigBoyRidesAgain/BigBoyRidesAgain.mp4
-#EXTINF:-1 tvg-id="papaya.movie.pd.6" group-title="Classic Films",Youth on Parole (1937)
-https://archive.org/download/youth-on-parole-1937/Youth%20on%20Parole%20%281937%29.mp4
+#EXTINF:-1 tvg-id="papaya.movie.silent.1" group-title="Classic Films",The General (1926)
+https://archive.org/download/The_General_Buster_Keaton/The_General.mp4
+#EXTINF:-1 tvg-id="papaya.movie.silent.2" group-title="Classic Films",The Phantom of the Opera (1925)
+https://archive.org/download/PhantomOfTheOpera1925HD/Phantom%20of%20the%20Opera%20%28Silent%201925%29.mp4
+#EXTINF:-1 tvg-id="papaya.movie.silent.3" group-title="Classic Films",Sherlock Jr. (1924)
+https://archive.org/download/sherlock-jr.-1924-buster-keaton/Sherlock%20Jr.%20%281924%29%20-%20Buster%20Keaton.mp4
+#EXTINF:-1 tvg-id="papaya.movie.silent.4" group-title="Classic Films",Steamboat Bill, Jr. (1928)
+https://archive.org/download/SteamboatBillJr_201411/Steamboat-Bill-Jr-v2.mp4
+#EXTINF:-1 tvg-id="papaya.movie.silent.5" group-title="Classic Films",The Great Train Robbery (1903)
+https://archive.org/download/the-great-train-robbery-1903_202610/The%20great%20train%20robbery%20%281903%29.mp4
 
 #EXTINF:-1 tvg-id="papaya.movie.open.2" group-title="Open Movies",Elephants Dream (2006)
 https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov
